@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="THE MONOLITH — Premium 2D Chess with AI engine" />
+  <meta name="theme-color" content="#1a1917" />
+  <title>THE MONOLITH — PREMIUM CHESS</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <script type="module" crossorigin src="./assets/index-DjjDpCUw.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/chess-DX7QKCjj.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-S-Y_Ufcz.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- Settings toggle -->
+    <button id="panel-toggle" class="panel-toggle-btn settings-toggle-btn" aria-label="Toggle settings panel">&#9881;</button>
+
+    <!-- History toggle -->
+    <button id="history-toggle" class="panel-toggle-btn history-toggle-btn" aria-label="Toggle move history">&#9636;</button>
+
+    <!-- Side Control Panel (hidden by default) -->
+    <aside id="settings-panel" class="ui-panel side-panel left-panel panel-hidden" aria-label="Game controls">
+
+      <div class="panel-section" id="mode-section">
+        <h2>GAME MODE</h2>
+        <div class="toggle-group">
+          <button id="mode-ai-btn" class="active-toggle" aria-label="Play vs Computer">VS COMPUTER</button>
+          <button id="mode-pvp-btn" aria-label="Human vs Human">PASS & PLAY</button>
+        </div>
+      </div>
+
+      <div class="panel-section" id="play-as-section">
+        <h2>PLAY AS</h2>
+        <div class="toggle-group">
+          <button id="play-white-btn" class="active-toggle" aria-label="Play as White">WHITE</button>
+          <button id="play-black-btn" aria-label="Play as Black">BLACK</button>
+        </div>
+      </div>
+
+      <div class="panel-section" id="difficulty-section">
+        <h2>DIFFICULTY</h2>
+        <div class="slider-container">
+          <input id="difficulty" type="range" min="1" max="10" step="1" value="5"
+                 aria-label="Engine difficulty (1 = easiest, 10 = hardest)"/>
+          <span id="difficulty-val">5</span>
+        </div>
+      </div>
+
+      <div class="panel-section actions">
+        <button id="new-game-btn"  class="primary-btn"   aria-label="Start a new game">NEW GAME</button>
+        <button id="flip-board-btn" class="secondary-btn" aria-label="Flip the board view">FLIP BOARD</button>
+      </div>
+
+    </aside>
+
+    <!-- Turn Status -->
+    <div id="turn-bar">
+      <span id="turn-label">YOUR TURN</span>
+      <span id="evaluation">ENGINE READY</span>
+    </div>
+
+    <!-- 2D Chess Board -->
+    <div id="board-container" aria-label="Chess board"></div>
+
+    <!-- Right Panel for Move History (collapsible, hidden by default) -->
+    <aside id="history-panel" class="ui-panel side-panel right-panel panel-hidden" aria-label="Move history">
+      <div class="panel-section history-section">
+        <h2>MOVE HISTORY</h2>
+        <div id="move-history" class="move-history-container">
+          <!-- Move history entries will be injected here -->
+        </div>
+        <button id="undo-btn" class="secondary-btn" aria-label="Undo move" style="margin-top: 12px; width: 100%;">UNDO MOVE</button>
+      </div>
+    </aside>
+
+  </div>
+
+</body>
+</html>
